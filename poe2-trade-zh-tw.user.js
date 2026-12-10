@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.59
+// @version 4.60
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -929,6 +929,15 @@
     "explicit.stat_2954116742|33585": "配置不可言喻的連結",
     "crafted.stat_2954116742|33585": "配置不可言喻的連結",
   });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.60 詞綴自動同步（3 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "rune.stat_3814102597": "所有受到的傷害穿透符文保護",
+    "rune.stat_3634438849": "命定: 增加#%最大符文保護",
+    "rune.stat_2579974553": "符文保護回復率翻倍",
+  });
+
 
 
 
@@ -2672,6 +2681,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.59';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.59：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.60';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.60：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
