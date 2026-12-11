@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.60
+// @version 4.61
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -937,6 +937,28 @@
     "rune.stat_3634438849": "命定: 增加#%最大符文保護",
     "rune.stat_2579974553": "符文保護回復率翻倍",
   });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.61 詞綴自動同步（9 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "enchant.stat_2954116742|37688": "配置破壞裝置",
+    "enchant.stat_2954116742|27417": "配置普洛斯彼羅的協議",
+    "enchant.stat_2954116742|59263": "配置撕裂之刃",
+    "enchant.stat_2954116742|46565": "配置德瑞索之靈",
+    "enchant.stat_2954116742|63659": "配置巧妙構築",
+    "enchant.stat_2954116742|62001": "配置鋒銳風暴",
+    "enchant.stat_2954116742|27290": "配置沉重之刃",
+    "enchant.stat_2954116742|4423": "配置凋落之刃",
+    "enchant.stat_2954116742|56366": "配置普蘭德斯傳家寶",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.61 變體詞綴安全鏡像（1 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "rune.stat_2881298780": "#至#點物理荊棘傷害",
+  });
+
+
 
 
 
@@ -2070,6 +2092,67 @@ const PROP = {
     "Exalted or Divine Orbs": "崇高石或神聖石",
   });
 
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.61 物品名自動同步（25 筆）
+    //   來源：pathofexile.tw /api/trade2/data/static，entry id 對齊，臺服權威譯名。
+    "Sevira's First Signet": "瑟薇拉的第一圖印",
+    "Sevira's Second Signet": "瑟薇拉的第二圖印",
+    "Sevira's Third Signet": "瑟薇拉的第三圖印",
+    "Crimson Iron": "腥紅鐵錠",
+    "Sanguine Iron": "緋紅鐵錠",
+    "Sovereign Iron": "君王鐵錠",
+    "Crimson Copper": "腥紅銅錠",
+    "Scarlet Hide": "鮮紅皮革",
+    "Incurable Hide": "無救皮革",
+    "Undying Hide": "不死皮革",
+    "Crimson Leather": "腥紅皮革",
+    "Vermilion Gold": "朱紅金錠",
+    "Auric Gold": "燦燿金錠",
+    "Eternal Gold": "永恆金錠",
+    "Crimson Silver": "腥紅銀錠",
+    "Raw Bloodstone": "粗劣血石",
+    "Bloodvial of Komaki": "科馬凱的血瓶",
+    "Bloodvial of Eldra": "艾爾德拉的血瓶",
+    "Bloodvial of Rithva": "瑞瑟瓦的血瓶",
+    "Bloodvial of Sevira": "瑟薇拉的血瓶",
+    "Bloodstone of Sevira": "瑟薇拉的血石",
+    "Rune of Liberation": "崇敬解放符文",
+    "Ancient Rune of Extraction": "遠古榨取符文",
+    "Ancient Rune of Blades": "遠古刀刃符文",
+    "Ancient Rune of Mechanism": "遠古機關符文",
+  });
+
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.61 傳奇名自動同步（17 筆）
+    //   來源：poe2db.tw /us/Unique_item 與 /tw/Unique_item，靠 slug 配對（官方端點無傳奇資料）。
+    "Belmund's Bane": "貝爾蒙德之災",
+    "Ashcaller": "灰燼行者",
+    "Windripper": "裂風",
+    "Agnar": "艾格納",
+    "Hiltless": "長卷",
+    "Oro's Sacrifice": "歐羅的貢品",
+    "Ako's Answer": "艾寇的答案",
+    "Pledge of Absolution": "赦免宣言",
+    "Nightwalker": "夜行者",
+    "Kaom's Roots": "岡姆的穩重之靴",
+    "The Wanderer": "漂泊旅者",
+    "The Biting Gale": "噬咬狂風",
+    "The Leviathan": "利維坦",
+    "Fidelio": "費德里歐",
+    "Abyssus": "深淵之喚",
+    "Molten Tenet": "熔火信條",
+    "Siegebreaker": "突圍",
+  });
+
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.61 篩選介面官方文案自動同步（1 筆）
+    //   來源：GGG EN /data/filters 與臺服 TW /data/filters 逐節點結構對齊，臺服 text 為權威譯名，零臆測。
+    "Trap": "陷阱",
+  });
+
+
+
+
   (function expandCaseVariants() {
     const add = {};
     for (const k in DICT) {
@@ -2681,6 +2764,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.60';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.60：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.61';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.61：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
