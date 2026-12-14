@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.63
+// @version 4.64
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -1667,6 +1667,201 @@
     "desecrated.stat_218095694": "增加#%幽影所造成的傷害",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.64 詞綴自動同步（155 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_530097047": "增加#%你在準備時所使用技能的範圍效果",
+    "explicit.stat_3945050822": "賦予技能：分解",
+    "explicit.stat_1867001943|9": "賦予Lesser Resilience Affinity",
+    "explicit.stat_2746605664": "放置砲塔圖騰時會放置至你的圖騰上限",
+    "explicit.stat_2606784727": "冰凍敵人時產生冰緩地面",
+    "explicit.stat_1867001943|15": "賦予Lesser Assault Affinity",
+    "explicit.stat_102379172": "#個已召喚使用近戰攻擊的圖騰上限",
+    "explicit.stat_2587176568": "增加#%技能的保留效用",
+    "explicit.stat_1441405520": "匕首技能有#%機率使發射的投射物數量加倍",
+    "explicit.stat_1397301201": "增加#%由圖騰使用的技能消耗效用",
+    "explicit.stat_3813829651": "可重複的法術有#%機率重複",
+    "explicit.stat_1867001943|11": "賦予Lesser Aegis Affinity",
+    "explicit.stat_3850797892|31": "賦予Moderate Initiative Affinity",
+    "explicit.stat_3850797892|10": "賦予Moderate Entropy Affinity",
+    "explicit.stat_2092597503": "你的沙盤會被吸血強化",
+    "explicit.stat_4084872391": "當你的沙盤消逝時觸發血池",
+    "explicit.stat_3850797892|59": "賦予Moderate Liturgy Affinity",
+    "explicit.stat_2852392113": "重擊技能會於擊中時穿刺#次",
+    "explicit.stat_1867001943|8": "賦予Lesser Anima Affinity",
+    "explicit.stat_3850797892|28": "賦予Moderate Resilience Affinity",
+    "explicit.stat_146924886": "#全部具有敏捷需求的技能等級",
+    "explicit.stat_1523029617": "賦予技能：火焰淨化",
+    "explicit.stat_1867001943|17": "賦予Lesser Defiance Affinity",
+    "explicit.stat_2976823491": "致盲一名敵人時施加驚恐，持續#秒",
+    "explicit.stat_3793216008": "你施加於稀有或傳奇目標的釘身可以在被移除前消耗#次",
+    "explicit.stat_3850797892|45": "賦予Moderate Boast Affinity",
+    "explicit.stat_3850797892|55": "賦予Moderate Virulence Affinity",
+    "explicit.stat_3850797892|14": "賦予Moderate Crushing Affinity",
+    "explicit.stat_1870879728": "若你近期沒有偏斜，偏斜時賦予一顆狂怒球",
+    "explicit.stat_1574835914": "失去生命會使你獲得等量的腐化之血",
+    "explicit.stat_482932755": "增加#%來自腐化之血的額外生命失去",
+    "explicit.stat_3850797892|35": "賦予Moderate Agility Affinity",
+    "explicit.stat_623135279": "當腐化之血抵達你最大生命的一半時，將其移除以獲得石化之血",
+    "explicit.stat_3215540405": "賦予技能：閃電淨化",
+    "explicit.stat_1867001943|16": "賦予Lesser Arcana Affinity",
+    "explicit.stat_3850797892|33": "賦予Moderate Reaper Affinity",
+    "explicit.stat_3850797892|42": "賦予Moderate Bastion Affinity",
+    "explicit.stat_3850797892|11": "賦予Moderate Viscera Affinity",
+    "explicit.stat_2880392358": "祈願法術增加#%造成的傷害",
+    "explicit.stat_1355293865": "當你裝填空彈匣時，有#%機率使該十字弓技能在 4 秒內不消耗彈藥",
+    "explicit.stat_1356088065": "#% 機率使補償的生命或魔力擁有增加 #% 補償速度",
+    "explicit.stat_2648570028": "先祖魂約",
+    "explicit.stat_1571939898": "使用技能時有#%機率不消耗其冷卻時間",
+    "explicit.stat_2256799691": "使用此武器擊殺的敵人會爆炸，使 2 公尺內的目標每有一層穿刺，即造成等同於其#%最大生命的物理傷害",
+    "explicit.stat_1482706356": "未啟用的彈藥技能會每秒過載裝填一發箭矢",
+    "explicit.stat_1867001943|2": "賦予Lesser Glacial Affinity",
+    "explicit.stat_1867001943|6": "賦予Lesser Leadership Affinity",
+    "explicit.stat_1593330890": "以此武器造成的擊中每有10精魂，即擁有#至#附加物理傷害",
+    "explicit.stat_763210054": "#護甲和閃避值",
+    "explicit.stat_3850797892|5": "賦予Moderate Arctic Affinity",
+    "explicit.stat_1867001943|3": "賦予Lesser Fulmination Affinity",
+    "explicit.stat_3850797892|16": "賦予Moderate Root Affinity",
+    "explicit.stat_2534271310": "#個已召喚施放法術的圖騰上限",
+    "explicit.stat_3850797892|32": "賦予Moderate Marksman Affinity",
+    "explicit.stat_2957328852": "你的打擊每6秒會被吸血強化一次",
+    "explicit.stat_2541588780|1": "賦予Greater Molten Affinity",
+    "explicit.stat_4155166839": "每插入一顆綠色輔助寶石，最大閃電抗性+1%",
+    "explicit.stat_2422708892|55208": "範圍秘能箭術內的天賦可以在沒有連結你的天賦樹下被配置",
+    "explicit.stat_3595175826": "十字弓的最後一發弩箭攻擊會於擊中時施加流血",
+    "explicit.stat_3850797892|40": "賦予Moderate Morale Affinity",
+    "explicit.stat_1867001943|4": "賦予Lesser Entropy Affinity",
+    "explicit.stat_4154227677": "賦予技能：釋放",
+    "explicit.stat_2422708892|59451": "範圍凋零衰解內的天賦可以在沒有連結你的天賦樹下被配置",
+    "explicit.stat_4191110791": "盟友造成等同於#%你主手武器傷害的額外攻擊傷害",
+    "explicit.stat_4191816293": "每10保留精魂，增加#%魔力回復率",
+    "explicit.stat_3850797892|53": "賦予Moderate Conduction Affinity",
+    "explicit.stat_3510243006": "免疫冰緩",
+    "explicit.stat_3304468325": "增加#%圖騰技能的保留效用",
+    "explicit.stat_3201613524": "賦予技能：凋零光環",
+    "explicit.stat_2759282717": "賦予技能：冰霜淨化",
+    "explicit.forgemarked|9": "完美熔爐標記 (飾品)",
+    "explicit.stat_2075618365": "每10未保留的精魂，即增加#%法術傷害",
+    "explicit.stat_3566888924": "當你沉重暈眩一名敵人時，觸發穿刺利刃",
+    "explicit.stat_2340699696": "持有匕首時，近戰打擊範圍#公尺",
+    "explicit.stat_960127487": "擊中的閃電傷害不會貢獻至感電幅度",
+    "explicit.stat_469662523": "每秒回復等同於#%最大生命的魔力",
+    "explicit.stat_3850797892|23": "賦予Moderate Hunger Affinity",
+    "explicit.stat_3504276588": "在施放法術時觸發時禁凝滯",
+    "explicit.stat_3850797892|49": "賦予Moderate Idolatry Affinity",
+    "explicit.stat_3850797892|41": "賦予Moderate Enhancement Affinity",
+    "explicit.stat_4001105802": "投擲陷阱的技能+#冷卻使用次數",
+    "explicit.stat_3213228749": "當你使用技能時，其每有1%最大生命的前期消耗，即獲得#充能",
+    "explicit.stat_4097332380": "以混沌技能擊中時會觸發沒於影中",
+    "explicit.stat_3108160764": "使用時消耗所有充能以獲得鮮血之井，持續#秒",
+    "explicit.stat_1057926091": "沒有魔力恢復",
+    "explicit.stat_3863309166": "當你進入潛行時獲得#層流順之風",
+    "explicit.stat_3850797892|20": "賦予Moderate Adjuration Affinity",
+    "explicit.stat_239702896": "不需充能即可使用",
+    "explicit.stat_3850797892|6": "賦予Moderate Gelid Affinity",
+    "explicit.forgemarked|2": "高階熔爐標記 (武器)",
+    "explicit.stat_420762674": "你存在範圍內的友方會每秒回復等同於你#%最大魔力的魔力",
+    "explicit.stat_839061788": "你存在範圍內的友方會每秒回復等同於你#%最大生命的生命",
+    "explicit.stat_2422708892|16498": "範圍不摧堅志內的天賦可以在沒有連結你的天賦樹下被配置",
+    "implicit.stat_3722723498": "增加#%彈藥技能裝填的弩箭數量",
+    "implicit.stat_2480498143": "#%技能魔力消耗轉換為生命消耗",
+    "implicit.stat_2250681686": "擲彈技能有+#次冷卻使用次數",
+    "fractured.forgemarked|2": "高階熔爐標記 (武器)",
+    "fractured.stat_3793216008": "你施加於稀有或傳奇目標的釘身可以在被移除前消耗#次",
+    "fractured.stat_3595175826": "十字弓的最後一發弩箭攻擊會於擊中時施加流血",
+    "fractured.stat_2976823491": "致盲一名敵人時施加驚恐，持續#秒",
+    "fractured.stat_1523029617": "賦予技能：火焰淨化",
+    "fractured.stat_4084872391": "當你的沙盤消逝時觸發血池",
+    "fractured.stat_2092597503": "你的沙盤會被吸血強化",
+    "fractured.stat_4097332380": "以混沌技能擊中時會觸發沒於影中",
+    "fractured.stat_3566888924": "當你沉重暈眩一名敵人時，觸發穿刺利刃",
+    "fractured.stat_2852392113": "重擊技能會於擊中時穿刺#次",
+    "fractured.stat_3215540405": "賦予技能：閃電淨化",
+    "fractured.stat_4154227677": "賦予技能：釋放",
+    "fractured.stat_3510243006": "免疫冰緩",
+    "fractured.stat_3945050822": "賦予技能：分解",
+    "fractured.stat_2759282717": "賦予技能：冰霜淨化",
+    "fractured.stat_3201613524": "賦予技能：凋零光環",
+    "enchant.stat_2954116742|16820": "配置勇敢之心",
+    "enchant.stat_2954116742|20827": "配置全面反擊",
+    "enchant.stat_2954116742|47569": "配置黑暗之債",
+    "enchant.stat_2954116742|16981": "配置為了正義",
+    "enchant.stat_2954116742|52308": "配置蓄勢待擊",
+    "enchant.stat_2954116742|21877": "配置來自黑暗的低語",
+    "enchant.stat_2954116742|63365": "配置無盡苦痛",
+    "enchant.stat_2954116742|19391": "配置橫掃烈焰",
+    "enchant.stat_2954116742|57538": "配置凋落尖刺",
+    "enchant.stat_2954116742|19206": "配置詭詐硬幣",
+    "enchant.stat_2954116742|14799": "配置瘟疫法師",
+    "enchant.stat_2954116742|44424": "配置為了戰鬥",
+    "enchant.stat_2954116742|64326": "配置危險近距",
+    "enchant.stat_2954116742|11645": "配置冰封",
+    "enchant.stat_2954116742|60955": "配置岡姆的咆哮",
+    "enchant.stat_2954116742|53600": "配置刀刃王座",
+    "enchant.stat_2954116742|15435": "配置永動機",
+    "enchant.stat_2954116742|55114": "配置專業工兵",
+    "enchant.stat_2954116742|53287": "配置工程謎團",
+    "enchant.stat_2954116742|5660": "配置悉妮蔻拉的庇護",
+    "enchant.stat_2954116742|35220": "配置崩壞",
+    "enchant.stat_2954116742|35356": "配置巫術師催化劑",
+    "enchant.stat_2954116742|7706": "配置地穴侍僧",
+    "enchant.stat_2954116742|143": "配置黑炎密釀",
+    "enchant.stat_2954116742|56156": "配置焠火聖杯",
+    "enchant.stat_2954116742|19183": "配置打的好",
+    "enchant.stat_2954116742|50362": "配置春之井",
+    "enchant.stat_2954116742|23537": "配置費歐普羅斯冠軍",
+    "rune.stat_1551750347": "命定: 增加#%施加的腐蝕",
+    "rune.stat_2907156609": "你造成的中毒傷害加速#%",
+    "rune.stat_503289274": "命定: 增加等同於你#%最大能量護盾的暈眩門檻",
+    "rune.stat_2887309": "命定: 增加等同於你#%最大能量護盾的異常狀態門檻",
+    "desecrated.stat_2534271310": "#個已召喚施放法術的圖騰上限",
+    "desecrated.stat_2340699696": "持有匕首時，近戰打擊範圍#公尺",
+    "desecrated.stat_102379172": "#個已召喚使用近戰攻擊的圖騰上限",
+    "desecrated.stat_1441405520": "匕首技能有#%機率使發射的投射物數量加倍",
+    "desecrated.stat_2880392358": "祈願法術增加#%造成的傷害",
+    "skill.graven_stakes_ammo": "賦予技能: 等級 # 裝填銘文樁矢",
+    "skill.triggered_sand_disk_blood_ground": "賦予技能: 等級 # 血池",
+    "skill.engulfed_in_darkness": "賦予技能: 等級 # 黑暗抓握",
+    "skill.triggered_impaling_blade_on_stun": "賦予技能: 等級 # 穿刺利刃",
+    "skill.arcane_parry": "賦予技能: 等級 # 祕法招架",
+    "skill.suspend_in_time": "賦予技能: 等級 # 時禁凝滯",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.64 變體詞綴安全鏡像（28 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "fractured.stat_2733471571": "閃避值的#%也會賦予元素傷害減免",
+    "fractured.stat_1441232665": "範圍內小型天賦也會賦予 增加#%匕首傷害",
+    "fractured.stat_93265040": "範圍內核心天賦也會賦予 增加#%投擲陷阱的 冷卻時間恢復率",
+    "fractured.stat_836472423": "範圍內小型天賦也會賦予 增加#%陷阱傷害",
+    "fractured.stat_202130147": "#%滿溢機率創造一個額外裂縫",
+    "fractured.stat_83050999": "增加#%劍的傷害",
+    "fractured.stat_1417549986": "範圍內小型天賦也會賦予 增加#%劍的傷害",
+    "fractured.stat_4122481434": "範圍內小型天賦也會賦予 增加#%穿刺幅度",
+    "fractured.stat_4145229342": "範圍內核心天賦也會賦予 #%滿溢機率創造一個額外裂縫",
+    "fractured.stat_2087242495": "範圍內核心天賦也會賦予 沙盤增加#%範圍效果",
+    "fractured.stat_787297801": "範圍內小型天賦也會賦予 增加#%碎片技能的傷害",
+    "fractured.stat_3121643068": "範圍內核心天賦也會賦予 #%滿溢機率穿刺可以被額外抽取一次",
+    "fractured.stat_4260011184": "範圍內核心天賦也會賦予 增加#%沙盤的移動距離",
+    "fractured.stat_3326644072": "範圍內核心天賦也會賦予 危險有#%滿溢機率再次武裝",
+    "crafted.stat_3113764475": "範圍內核心天賦也會賦予 增加#%技能效果持續時間",
+    "rune.stat_990861711": "每一盛怒同時會賦予#每秒生命回復",
+    "rune.stat_1936645603": "獲得等同於#%物理傷害的額外火焰傷害",
+    "rune.stat_2244366478": "判定穿刺幅度時會將冰冷傷害視同為物理",
+    "desecrated.stat_1441232665": "範圍內小型天賦也會賦予 增加#%匕首傷害",
+    "desecrated.stat_3121643068": "範圍內核心天賦也會賦予 #%滿溢機率穿刺可以被額外抽取一次",
+    "desecrated.stat_4260011184": "範圍內核心天賦也會賦予 增加#%沙盤的移動距離",
+    "desecrated.stat_4122481434": "範圍內小型天賦也會賦予 增加#%穿刺幅度",
+    "desecrated.stat_1202697865": "範圍內小型天賦也會賦予 增加#%伏擊技能的傷害",
+    "desecrated.stat_83050999": "增加#%劍的傷害",
+    "desecrated.stat_3326644072": "範圍內核心天賦也會賦予 危險有#%滿溢機率再次武裝",
+    "desecrated.stat_787297801": "範圍內小型天賦也會賦予 增加#%碎片技能的傷害",
+    "desecrated.stat_202130147": "#%滿溢機率創造一個額外裂縫",
+    "desecrated.stat_1417549986": "範圍內小型天賦也會賦予 增加#%劍的傷害",
+  });
+
+
+
 
 
 
@@ -2921,6 +3116,17 @@ const PROP = {
     "Pale Sovereign's Demand": "蒼白君主的號令",
   });
 
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.64 傳奇名自動同步（5 筆）
+    //   來源：poe2db.tw /us/Unique_item 與 /tw/Unique_item，靠 slug 配對（官方端點無傳奇資料）。
+    "Sable Edge": "漆黑之刃",
+    "Penance": "贖罪",
+    "Cradle of Blood": "鮮血搖籃",
+    "Reins of the Lord": "君主之韁",
+    "Belmund's Bandolier": "貝爾蒙德的彈袋",
+  });
+
+
 
 
 
@@ -3538,6 +3744,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.63';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.63：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.64';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.64：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
