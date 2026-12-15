@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.64
+// @version 4.65
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -1860,6 +1860,179 @@
     "desecrated.stat_1417549986": "範圍內小型天賦也會賦予 增加#%劍的傷害",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.65 詞綴自動同步（158 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_969061981": "賦予技能：不淨",
+    "explicit.stat_448592698|298": "全部索拉萊之魂技能+#等級",
+    "explicit.stat_784771706": "當你使一名敵人中毒時，觸發劇毒膿包",
+    "explicit.stat_3850797892|51": "賦予Moderate Dispersion Affinity",
+    "explicit.stat_448592698|285": "全部毒蛇噬咬技能+#等級",
+    "explicit.stat_2316395378": "若你近期並未捕捉技能的完美時機，每#秒獲得1熵蝕",
+    "explicit.stat_3850797892|29": "賦予Moderate Elusion Affinity",
+    "explicit.stat_3710790978": "已祈求的法術會造成#%更多傷害",
+    "explicit.stat_448592698|276": "全部夜刃技能+#等級",
+    "explicit.stat_3850797892|56": "賦予Moderate Anemia Affinity",
+    "explicit.stat_3850797892|47": "賦予Moderate Siege Affinity",
+    "explicit.stat_1374233449": "當你使用生命藥劑時，觸發觸發鮮血新星",
+    "explicit.stat_3828375170": "你造成的流血傷害加速#%",
+    "explicit.stat_3850797892|1": "賦予Moderate Molten Affinity",
+    "explicit.stat_3850797892|26": "賦予Moderate Welling Affinity",
+    "explicit.stat_2541588780|2": "賦予Greater Glacial Affinity",
+    "explicit.stat_1161309333": "劍技能會將#%的物理傷害轉換為混沌傷害",
+    "explicit.stat_3850797892|25": "賦予Moderate Anima Affinity",
+    "explicit.stat_1867001943|10": "賦予Lesser Elusion Affinity",
+    "explicit.stat_3850797892|34": "賦予Moderate Skulking Affinity",
+    "explicit.stat_448592698|249": "全部祕法招架技能+#等級",
+    "explicit.stat_448592698|274": "全部虛空匕首技能+#等級",
+    "explicit.stat_3114348029": "重擊一名敵人時若允許，則消耗一顆耐力球並觸發隕坑衝擊",
+    "explicit.stat_448592698|264": "全部狂躁金屬技能+#等級",
+    "explicit.stat_448592698|287": "全部碎屑回收技能+#等級",
+    "explicit.stat_227374493": "增加#%在準備姿態下移動的移動速度懲罰",
+    "explicit.stat_3481131474": "每插入一顆藍色輔助寶石，最大冰冷抗性+1%",
+    "explicit.stat_2055963604": "增加#%偷取時攻擊速度",
+    "explicit.stat_4224337800": "未保留的生命已滿時，生命偷取效果不會被移除",
+    "explicit.stat_448592698|245": "全部靈魂抽取技能+#等級",
+    "explicit.stat_448592698|284": "全部飛刃風暴技能+#等級",
+    "explicit.stat_448592698|246": "全部毒蛇打擊技能+#等級",
+    "explicit.stat_2853293879": "當你在完美時機下使用技能時，失去所有熵蝕",
+    "explicit.stat_448592698|269": "全部震盪陷阱技能+#等級",
+    "explicit.stat_608798325": "擊中一名敵人時若允許，則消耗一顆暴擊球並觸發映月光束",
+    "explicit.stat_2684397842": "當你不為貧血時，每1熵蝕會使你每秒承受#混沌傷害",
+    "explicit.stat_4101210464": "重擊會觸發飛掠之石",
+    "explicit.stat_448592698|252": "全部旋風斬技能+#等級",
+    "explicit.stat_3850797892|58": "賦予Moderate Ruination Affinity",
+    "explicit.stat_3850797892|8": "賦予Moderate Static Affinity",
+    "explicit.stat_3850797892|17": "賦予Moderate Leadership Affinity",
+    "explicit.stat_448592698|299": "全部恐喙鳥坐騎技能+#等級",
+    "explicit.stat_448592698|272": "全部鮮血狂怒技能+#等級",
+    "explicit.stat_3850797892|48": "賦予Moderate Slinger Affinity",
+    "explicit.stat_448592698|278": "全部潛影撤離技能+#等級",
+    "explicit.stat_3850797892|37": "賦予Moderate Alacrity Affinity",
+    "explicit.stat_448592698|275": "全部染疫齊射技能+#等級",
+    "explicit.stat_2328443419": "有#%機率額外創造一道痕跡",
+    "explicit.stat_448592698|286": "全部毒蛇鞭笞技能+#等級",
+    "explicit.forgemarked|8": "高階熔爐標記 (飾品)",
+    "explicit.stat_2422708892|33255": "範圍緊急援助內的天賦可以在沒有連結你的天賦樹下被配置",
+    "explicit.stat_1427421137": "位於你風暴中的敵人會#%全元素抗性",
+    "explicit.stat_3850797892|4": "賦予Moderate Glacial Affinity",
+    "explicit.stat_1094683419": "可以被元素地面強化的技能\n同時可以被鮮血地面強化",
+    "explicit.stat_3348123876": "承受的元素傷害的#%補償為生命",
+    "explicit.stat_448592698|283": "全部應急計畫技能+#等級",
+    "explicit.stat_3850797892|38": "賦予Moderate Influence Affinity",
+    "explicit.stat_448592698|273": "全部引爆技能+#等級",
+    "explicit.stat_2541588780|5": "賦予Greater Impact Affinity",
+    "explicit.stat_2712223935": "減少#%承受的護甲破壞",
+    "explicit.stat_2541588780|17": "賦予Greater Defiance Affinity",
+    "explicit.stat_3850797892|46": "賦予Moderate Monument Affinity",
+    "explicit.stat_448592698|292": "全部夢魘技能+#等級",
+    "explicit.forgemarked|11": "科馬凱的鮮血標記",
+    "explicit.stat_448592698|267": "全部劇毒陷阱技能+#等級",
+    "explicit.stat_3850797892|36": "賦予Moderate Tumble Affinity",
+    "explicit.stat_3850797892|50": "賦予Moderate Principle Affinity",
+    "explicit.stat_3419511257": "對一個敵人造成沉重暈眩時，破壞其#%護甲值",
+    "explicit.stat_448592698|270": "全部急凍陷阱技能+#等級",
+    "explicit.stat_3850797892|13": "賦予Moderate Subdual Affinity",
+    "explicit.stat_448592698|296": "全部雷霆震懾技能+#等級",
+    "explicit.stat_3831171903|34": "不摧堅志",
+    "explicit.stat_448592698|259": "全部滅世天切技能+#等級",
+    "explicit.stat_2541588780|18": "賦予Greater Wasting Affinity",
+    "explicit.stat_3850797892|22": "賦予Moderate Thirst Affinity",
+    "explicit.stat_448592698|289": "全部Cloak of Darkness技能+#等級",
+    "explicit.stat_1926991362": "戰吼施加致盲",
+    "explicit.stat_3850797892|7": "賦予Moderate Fulmination Affinity",
+    "explicit.stat_448592698|262": "全部鋼鐵暴雨技能+#等級",
+    "explicit.stat_2523260499": "融合技能有#%機率會使投射物數量變為兩倍",
+    "explicit.stat_448592698|255": "全部裂地刺穿技能+#等級",
+    "explicit.stat_1610325947": "賦予技能：法術回音",
+    "explicit.stat_3850797892|27": "賦予Moderate Satiety Affinity",
+    "explicit.stat_448592698|277": "全部潛影突襲技能+#等級",
+    "explicit.stat_448592698|251": "全部沙塵斬技能+#等級",
+    "explicit.stat_3850797892|43": "賦予Moderate Berserk Affinity",
+    "explicit.stat_448592698|294": "全部角鬥士之威技能+#等級",
+    "explicit.stat_3182919012": "可重複攻擊有#%機率額外重複一次",
+    "explicit.stat_448592698|261": "全部剔骨技能+#等級",
+    "explicit.stat_448592698|247": "全部裂地斬技能+#等級",
+    "explicit.stat_448592698|256": "全部充能斬技能+#等級",
+    "explicit.stat_448592698|280": "全部空無陷阱技能+#等級",
+    "explicit.stat_448592698|281": "全部集束陷阱技能+#等級",
+    "explicit.stat_2541588780|14": "賦予Greater Influence Affinity",
+    "explicit.stat_3850797892|57": "賦予Moderate Bewitchment Affinity",
+    "explicit.stat_448592698|257": "全部弒血連斬技能+#等級",
+    "explicit.stat_448592698|265": "全部雷刃聚導技能+#等級",
+    "explicit.stat_2422708892|33420": "範圍特拉特斯獨創內的天賦可以在沒有連結你的天賦樹下被配置",
+    "explicit.stat_448592698|250": "全部浴血之刃技能+#等級",
+    "explicit.stat_3850797892|21": "賦予Moderate Vitae Affinity",
+    "explicit.stat_2541588780|6": "賦予Greater Leadership Affinity",
+    "explicit.stat_3386654651": "以此MartialWeapon造成的擊中會穿刺",
+    "explicit.stat_1867001943|14": "賦予Lesser Influence Affinity",
+    "explicit.stat_1929400924": "被你抽取穿刺的目標會再也無法恢復生命",
+    "explicit.stat_4116806996": "抽取穿刺會使你在4秒內恢復等同於#%抽取傷害的生命",
+    "explicit.stat_1549421412": "擊殺時觸發血肉塊",
+    "implicit.stat_3324146951": "你的沙盤會對被冰凍的敵人造成#%更多傷害",
+    "implicit.stat_818877178": "增加#%受招架減益效果的幅度",
+    "fractured.stat_784771706": "當你使一名敵人中毒時，觸發劇毒膿包",
+    "fractured.stat_1926991362": "戰吼施加致盲",
+    "fractured.stat_2712223935": "減少#%承受的護甲破壞",
+    "fractured.stat_608798325": "擊中一名敵人時若允許，則消耗一顆暴擊球並觸發映月光束",
+    "fractured.stat_1549421412": "擊殺時觸發血肉塊",
+    "fractured.forgemarked|11": "科馬凱的鮮血標記",
+    "fractured.stat_4101210464": "重擊會觸發飛掠之石",
+    "fractured.stat_3419511257": "對一個敵人造成沉重暈眩時，破壞其#%護甲值",
+    "fractured.forgemarked|8": "高階熔爐標記 (飾品)",
+    "fractured.stat_1374233449": "當你使用生命藥劑時，觸發觸發鮮血新星",
+    "fractured.stat_264262054|2": "堅岩之遺",
+    "fractured.stat_1610325947": "賦予技能：法術回音",
+    "fractured.stat_3348123876": "承受的元素傷害的#%補償為生命",
+    "fractured.stat_3114348029": "重擊一名敵人時若允許，則消耗一顆耐力球並觸發隕坑衝擊",
+    "fractured.stat_969061981": "賦予技能：不淨",
+    "fractured.stat_1094683419": "可以被元素地面強化的技能\n同時可以被鮮血地面強化",
+    "fractured.stat_1427421137": "位於你風暴中的敵人會#%全元素抗性",
+    "enchant.stat_2954116742|23685": "配置緊急堵漏",
+    "enchant.stat_2954116742|1155": "配置毀滅",
+    "enchant.stat_2954116742|19195": "配置埋藏聖杯",
+    "enchant.stat_2954116742|36776": "配置死亡彼端之幕",
+    "enchant.stat_2954116742|47994": "配置審慎計畫",
+    "enchant.stat_2954116742|10048": "配置宏偉巨劍",
+    "enchant.stat_2954116742|6681": "配置先祖壁壘",
+    "enchant.stat_2954116742|5780": "配置採集者",
+    "enchant.stat_2954116742|1594": "配置暖秋密林",
+    "enchant.stat_2954116742|665": "配置血流成河",
+    "enchant.stat_2954116742|29274": "配置強勁燉湯",
+    "enchant.stat_2954116742|5207": "配置偽裝",
+    "enchant.stat_2954116742|14559": "配置普洛斯彼羅之償",
+    "enchant.stat_2954116742|53237": "配置護刃者",
+    "enchant.stat_2954116742|10201": "配置急性子",
+    "enchant.stat_2954116742|31356": "配置雪崩",
+    "enchant.stat_2954116742|52977": "配置折磨",
+    "rune.stat_1122225204": "命定: #最大符文保護",
+    "desecrated.stat_3710790978": "已祈求的法術會造成#%更多傷害",
+    "desecrated.stat_227374493": "增加#%在準備姿態下移動的移動速度懲罰",
+    "desecrated.stat_2328443419": "有#%機率額外創造一道痕跡",
+    "skill.triggered_toxic_pustule_on_poison": "賦予技能: 等級 # 劇毒膿包",
+    "skill.triggered_blood_nova_from_life_flask": "賦予技能: 等級 # 鮮血新星",
+    "skill.triggered_crater_from_endurance_charge": "賦予技能: 等級 # 隕坑衝擊",
+    "skill.blood_harvest_reservation": "賦予技能: 等級 # 狂宴之刃",
+    "skill.triggered_flesh_chunks_on_kill": "賦予技能: 等級 # 血肉塊",
+    "skill.perfect_draw": "賦予技能: 等級 # 完美拔刀",
+    "skill.seething_metal": "賦予技能: 等級 # 狂躁金屬",
+    "skill.parts_scavenger": "賦予技能: 等級 # 碎屑回收",
+    "skill.jagged_edge": "賦予技能: 等級 # 裂碎刺刃",
+    "skill.triggered_hatching_elementals_on_slam": "賦予技能: 等級 # 飛掠之石",
+    "skill.batwing_brume": "賦予技能: 等級 # 蝠翼薄霧",
+    "skill.triggered_empowered_moonbeam_from_power_charge": "賦予技能: 等級 # 映月光束",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.65 變體詞綴安全鏡像（3 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "fractured.stat_2587176568": "增加#%技能的保留效用",
+    "rune.stat_998711981": "符文湧動",
+    "desecrated.stat_4145229342": "範圍內核心天賦也會賦予 #%滿溢機率創造一個額外裂縫",
+  });
+
+
+
 
 
 
@@ -3126,6 +3299,13 @@ const PROP = {
     "Belmund's Bandolier": "貝爾蒙德的彈袋",
   });
 
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.65 傳奇名自動同步（1 筆）
+    //   來源：poe2db.tw /us/Unique_item 與 /tw/Unique_item，靠 slug 配對（官方端點無傳奇資料）。
+    "Caged Mammoth": "囚籠猛獸",
+  });
+
+
 
 
 
@@ -3744,6 +3924,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.64';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.64：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.65';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.65：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
