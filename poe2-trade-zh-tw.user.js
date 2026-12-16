@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.65
+// @version 4.66
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2031,6 +2031,64 @@
     "desecrated.stat_4145229342": "範圍內核心天賦也會賦予 #%滿溢機率創造一個額外裂縫",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.66 詞綴自動同步（44 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_3850797892|30": "賦予Moderate Aegis Affinity",
+    "explicit.stat_448592698|271": "全部觸電陷阱技能+#等級",
+    "explicit.stat_448592698|260": "全部風切居合技能+#等級",
+    "explicit.stat_448592698|253": "全部無畏突刺技能+#等級",
+    "explicit.stat_2274473678": "從所有攻擊擊中中獲得連擊",
+    "explicit.stat_3850797892|54": "賦予Moderate Order Affinity",
+    "explicit.stat_3850797892|3": "賦予Moderate Infernal Affinity",
+    "explicit.stat_448592698|266": "全部暗影斗篷技能+#等級",
+    "explicit.forgemarked|13": "瑞瑟瓦的鮮血標記",
+    "explicit.stat_3850797892|2": "賦予Moderate Scorching Affinity",
+    "explicit.stat_3850797892|52": "賦予Moderate Insulation Affinity",
+    "explicit.stat_4264461288": "當你戰吼時技能會生成#榮耀",
+    "explicit.stat_448592698|295": "全部無情刺穿技能+#等級",
+    "explicit.stat_2951841104": "你所獲得的神殿增益會改為吸血神殿增益",
+    "explicit.stat_3810671395": "每插入一顆紅色輔助寶石，最大火焰抗性+1%",
+    "explicit.stat_448592698|268": "全部火焰陷阱技能+#等級",
+    "explicit.stat_860496443": "物理法術會於擊中時施加流血",
+    "explicit.stat_1471804875": "裝備近戰武器時有#%更多法術傷害",
+    "explicit.stat_448592698|301": "全部編織者陷阱技能+#等級",
+    "explicit.stat_2541588780|10": "賦予Greater Elusion Affinity",
+    "explicit.stat_2541588780|12": "賦予Greater Menace Affinity",
+    "explicit.stat_448592698|254": "全部風切突刺技能+#等級",
+    "explicit.stat_2541588780|9": "賦予Greater Resilience Affinity",
+    "explicit.stat_1292410993": "增加#%小型天賦效果",
+    "explicit.stat_448592698|297": "全部沙暴衝擊技能+#等級",
+    "explicit.stat_448592698|288": "全部幽冥血契技能+#等級",
+    "explicit.stat_448592698|279": "全部迴旋之刃技能+#等級",
+    "explicit.stat_3850797892|9": "賦予Moderate Charged Affinity",
+    "fractured.stat_264262054|14": "黃玉之遺",
+    "fractured.forgemarked|7": "熔爐標記 (飾品)",
+    "fractured.stat_860496443": "物理法術會於擊中時施加流血",
+    "fractured.forgemarked|9": "完美熔爐標記 (飾品)",
+    "fractured.forgemarked|13": "瑞瑟瓦的鮮血標記",
+    "fractured.stat_264262054|4": "寶鑽之遺",
+    "fractured.stat_2951841104": "你所獲得的神殿增益會改為吸血神殿增益",
+    "fractured.stat_264262054|6": "石化之遺",
+    "enchant.stat_2954116742|29726": "配置催化觸發",
+    "enchant.stat_2954116742|55449": "配置制止力",
+    "enchant.stat_2954116742|54603": "配置浩劫",
+    "enchant.stat_2954116742|49467": "配置吸血之擁",
+    "enchant.stat_2954116742|40904": "配置瓦斯提里風暴",
+    "enchant.stat_2954116742|16330": "配置渴求更多",
+    "rune.stat_3827088711": "命定: 獲得等同於傷害#%的額外混沌傷害",
+    "desecrated.stat_1471804875": "裝備近戰武器時有#%更多法術傷害",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.66 變體詞綴安全鏡像（2 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "rune.stat_227374493": "增加#%在準備姿態下移動的移動速度懲罰",
+    "rune.stat_876831634": "無法被冰凍",
+  });
+
+
+
 
 
 
@@ -3924,6 +3982,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.65';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.65：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.66';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.66：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
