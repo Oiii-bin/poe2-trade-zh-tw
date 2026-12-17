@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.66
+// @version 4.67
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2087,6 +2087,91 @@
     "rune.stat_876831634": "無法被冰凍",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.67 詞綴自動同步（70 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_2540310085": "Ambushing Hits inflict Poison",
+    "explicit.stat_2148999925": "#全部戰吼技能寶石等級",
+    "explicit.stat_2262081212": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "explicit.stat_2541588780|7": "賦予Greater Vitae Affinity",
+    "explicit.stat_2776884566": "承受的#%元素傷害在減少生命之前會先減少魔力",
+    "explicit.stat_309313137": "賦予技能：冰雪之心",
+    "explicit.stat_2541588780|11": "賦予Greater Aegis Affinity",
+    "explicit.stat_2541588780|13": "賦予Greater Agility Affinity",
+    "explicit.stat_2541588780|19": "賦予Greater Bewitchment Affinity",
+    "explicit.stat_2541588780|3": "賦予Greater Fulmination Affinity",
+    "explicit.forgemarked|12": "艾爾德拉的鮮血標記",
+    "explicit.stat_448592698|282": "全部詛亡低語技能+#等級",
+    "explicit.stat_653358410": "#全部疾風技能寶石等級",
+    "explicit.stat_650991853": "技能可以無視武器組合累積並維持連擊數",
+    "explicit.stat_448592698|293": "全部複影瞬身技能+#等級",
+    "explicit.stat_3471964705": "月光賜福會於巨熊和飛龍型態期間保持啟用",
+    "explicit.stat_4172329735": "當你擊中一名冰凍敵人時，觸發寒冰碎片",
+    "explicit.stat_2352969338": "起手打擊會偷取等同於#%的物理攻擊傷害為生命",
+    "explicit.stat_3831171903|38": "緊急援助",
+    "explicit.stat_2541588780|8": "賦予Greater Anima Affinity",
+    "explicit.forgemarked|3": "完美熔爐標記 (武器)",
+    "explicit.stat_3834562438": "混沌技能擊中時獲得#黑暗",
+    "explicit.stat_2541588780|16": "賦予Greater Arcana Affinity",
+    "explicit.stat_4075649078": "每損失10%魔力，增加#%你身上的秘能波動效果",
+    "explicit.forgemarked|6": "完美熔爐標記 (護甲)",
+    "explicit.stat_1994321115": "敵人對你的暴擊率不幸",
+    "explicit.stat_2422708892|14793": "範圍擁抱黑夜內的天賦可以在沒有連結你的天賦樹下被配置",
+    "explicit.stat_101185621": "當你使一名敵人濕透時，觸發飛速生長",
+    "explicit.stat_2541588780|4": "賦予Greater Entropy Affinity",
+    "explicit.stat_448592698|300": "全部炎火熔爐技能+#等級",
+    "explicit.stat_2541588780|15": "賦予Greater Assault Affinity",
+    "explicit.stat_1799735797": "你所施加的冰凍可以於移除之前被消耗#次",
+    "explicit.stat_3831171903|36": "擁抱黑夜",
+    "explicit.stat_582172718": "原先不會消耗暴擊球的法術若允許，則會消耗一顆暴擊球並造成#%更多傷害",
+    "explicit.stat_448592698|248": "全部裂地刃落技能+#等級",
+    "explicit.stat_448592698|263": "全部威嚇技能+#等級",
+    "explicit.stat_3799657280": "會躍至空中的技能會於落地時觸發雷霆衝擊",
+    "fractured.stat_2352969338": "起手打擊會偷取等同於#%的物理攻擊傷害為生命",
+    "fractured.stat_309313137": "賦予技能：冰雪之心",
+    "fractured.forgemarked|12": "艾爾德拉的鮮血標記",
+    "fractured.forgemarked|3": "完美熔爐標記 (武器)",
+    "fractured.stat_101185621": "當你使一名敵人濕透時，觸發飛速生長",
+    "fractured.stat_4172329735": "當你擊中一名冰凍敵人時，觸發寒冰碎片",
+    "fractured.stat_653358410": "#全部疾風技能寶石等級",
+    "fractured.stat_2148999925": "#全部戰吼技能寶石等級",
+    "fractured.stat_3471964705": "月光賜福會於巨熊和飛龍型態期間保持啟用",
+    "fractured.stat_3834562438": "混沌技能擊中時獲得#黑暗",
+    "crafted.stat_3891355829|2": "升級範圍至大",
+    "enchant.stat_2954116742|1466": "配置羊角錘",
+    "enchant.stat_2954116742|40926": "配置掠奪",
+    "enchant.stat_2954116742|47490": "配置為了榮譽",
+    "enchant.stat_2954116742|1403": "配置機械天才",
+    "enchant.stat_2954116742|63086": "配置打的快",
+    "enchant.stat_2954116742|26278": "配置巨人咆哮",
+    "enchant.stat_2954116742|28195": "配置強勁烈酒",
+    "enchant.stat_2954116742|54425": "配置天界調劑",
+    "enchant.stat_2954116742|3608": "配置戰舞",
+    "enchant.stat_2954116742|14865": "配置譁眾取寵",
+    "enchant.stat_2954116742|32094": "配置冰凝",
+    "enchant.stat_2954116742|31755": "配置活體解剖",
+    "enchant.stat_2954116742|23557": "配置塔赫亞的蔓生",
+    "enchant.stat_2954116742|24344": "配置維里迪之志",
+    "enchant.stat_2954116742|52880": "配置吸血傳輸",
+    "enchant.stat_1030618737": "偷取#時，改為獲得一條隨機的稀有怪物詞綴，持續20秒",
+    "rune.stat_2849118560": "命定: 減少#%承受來自投射物擊中的傷害",
+    "rune.stat_1839315243": "#全部重擊技能寶石等級",
+    "skill.grim_bargain": "賦予技能: 等級 # 幽冥血契",
+    "skill.triggered_ice_fragments_attack_on_hit": "賦予技能: 等級 # 寒冰碎片",
+    "skill.triggered_thunderous_impact": "賦予技能: 等級 # 雷霆衝擊",
+    "skill.triggered_explosive_growth_spell_on_drench": "賦予技能: 等級 # 飛速生長",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.67 變體詞綴安全鏡像（3 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "fractured.stat_311641062": "當你使用藥劑時，有#%機率不消耗充能",
+    "rune.stat_1513447578": "貧血狀態時增加#%傷害",
+    "rune.stat_3848047105": "擊中的物理傷害也會貢獻至感電機率",
+  });
+
+
+
 
 
 
@@ -3363,6 +3448,22 @@ const PROP = {
     "Caged Mammoth": "囚籠猛獸",
   });
 
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.67 物品名自動同步（3 筆）
+    //   來源：pathofexile.tw /api/trade2/data/static，entry id 對齊，臺服權威譯名。
+    "Sanguar Resin": "腥紅銅錠",
+    "Sanguar Thread": "腥紅皮革",
+    "Sanguar Oil": "腥紅銀錠",
+  });
+
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.67 傳奇名自動同步（1 筆）
+    //   來源：poe2db.tw /us/Unique_item 與 /tw/Unique_item，靠 slug 配對（官方端點無傳奇資料）。
+    "Echo of Kalandra": "卡蘭德的迴響",
+  });
+
+
+
 
 
 
@@ -3982,6 +4083,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.66';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.66：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.67';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.67：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
