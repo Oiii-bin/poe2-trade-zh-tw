@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.67
+// @version 4.68
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2170,6 +2170,46 @@
     "rune.stat_3848047105": "擊中的物理傷害也會貢獻至感電機率",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.68 詞綴自動同步（25 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_4239475342": "你每有100最大生命，即增加#%召喚物暴擊率",
+    "explicit.stat_4055634389": "你每有100最大生命，即增加#%召喚物傷害",
+    "explicit.stat_2083919829": "消耗點燃時，觸發元素解放",
+    "explicit.stat_1753977518": "#%的荊棘傷害偷取為生命",
+    "explicit.stat_448592698|290": "全部日蝕技能+#等級",
+    "explicit.stat_1927418181": "賦予技能：",
+    "implicit.stat_727004782": "冰冷傷害同時會貢獻至流血幅度",
+    "implicit.stat_2515915065": "艾格納之牙會施加流血",
+    "fractured.stat_264262054|12": "迷霧之遺",
+    "fractured.stat_1927418181": "賦予技能：",
+    "fractured.stat_2083919829": "消耗點燃時，觸發元素解放",
+    "fractured.forgemarked|5": "高階熔爐標記 (護甲)",
+    "fractured.stat_264262054|1": "紫晶之遺",
+    "enchant.stat_2954116742|23935": "配置悉妮蔻拉之怒",
+    "enchant.stat_2954116742|44322": "配置替身",
+    "enchant.stat_2954116742|33755": "配置灌注劇毒",
+    "enchant.stat_1263439668": "偷取#時，改為獲得一個隨機神殿增益，持續20秒",
+    "enchant.stat_2954116742|53835": "配置月影之哀",
+    "enchant.stat_2954116742|29530": "配置日耀之怒",
+    "enchant.stat_2954116742|56959": "配置撼地",
+    "enchant.stat_3139889462": "偷取#時，改為獲得一條隨機的深淵詞綴，持續20秒",
+    "enchant.stat_2954116742|32979": "配置刀刃宗師",
+    "rune.stat_1062190843": "#全部風暴技能寶石等級",
+    "skill.spirits_of_solerai": "賦予技能: 等級 # 索拉萊之魂",
+    "skill.triggered_elemental_discharge_on_consume_ignite": "賦予技能: 等級 # 元素解放",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.68 變體詞綴安全鏡像（3 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "rune.stat_839061788": "你存在範圍內的友方會每秒回復等同於你#%最大生命的生命",
+    "rune.stat_420762674": "你存在範圍內的友方會每秒回復等同於你#%最大魔力的魔力",
+    "rune.stat_3703496511": "格擋時威嚇敵人，持續#秒",
+  });
+
+
+
 
 
 
@@ -4083,6 +4123,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.67';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.67：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.68';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.68：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
