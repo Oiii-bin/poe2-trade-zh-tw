@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.68
+// @version 4.69
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2208,6 +2208,35 @@
     "rune.stat_3703496511": "格擋時威嚇敵人，持續#秒",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.69 詞綴自動同步（15 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_448592698|258": "全部迴響打擊技能+#等級",
+    "explicit.stat_448592698|291": "全部裂碎刺刃技能+#等級",
+    "explicit.stat_3831171903|35": "秘能箭術",
+    "explicit.stat_3831171903|37": "特拉特斯叛軍之技",
+    "explicit.forgemarked|10": "熔爐標記 (珠寶)",
+    "explicit.stat_2880620593": "最終打擊可以被連續施展兩次",
+    "fractured.stat_264262054|3": "灰岩之遺",
+    "enchant.stat_2954116742|4914": "配置深厚聖杯",
+    "enchant.stat_2954116742|15740": "配置法師雞尾酒",
+    "enchant.stat_2954116742|44914": "配置洞察麻煩",
+    "enchant.stat_507999380": "偷取#時，改為獲得一條隨機符文詞綴，持續20秒",
+    "enchant.stat_2954116742|49770": "配置刀刃電晶體",
+    "rune.stat_4267287107": "命定: 增加#%盛怒效果",
+    "rune.stat_970154089": "命定: 增加#%穿刺幅度",
+    "skill.cloak_of_darkness": "賦予技能: 等級 # 影蔽防護",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.69 變體詞綴安全鏡像（2 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "fractured.stat_3350279336": "增加#%攻擊消耗效用",
+    "rune.stat_1207517985": "當你偏斜一次擊中使用一個隨機護符",
+  });
+
+
+
 
 
 
@@ -4123,6 +4152,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.68';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.68：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.69';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.69：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
