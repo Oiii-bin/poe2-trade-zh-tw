@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.69
+// @version 4.70
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2235,6 +2235,26 @@
     "rune.stat_1207517985": "當你偏斜一次擊中使用一個隨機護符",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.70 詞綴自動同步（7 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_1969228249": "每100最大生命，即增加#%施加的衰敗量",
+    "explicit.stat_1855381243": "每100最大生命，即增加#%持續傷害",
+    "explicit.stat_4272554393": "擊中時施加等同於#%造成物理傷害的腐化之血",
+    "explicit.forgemarked|14": "瑟薇拉的鮮血標記 (飾品)",
+    "fractured.stat_4272554393": "擊中時施加等同於#%造成物理傷害的腐化之血",
+    "fractured.stat_264262054|7": "翠玉之遺",
+    "enchant.stat_4029996157": "在偷取#時，會改為被一個隨機的阿茲莫里魂靈附身，持續20秒",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.70 變體詞綴安全鏡像（1 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "rune.stat_973826230": "擊中會使滿血的敵人目眩",
+  });
+
+
+
 
 
 
@@ -4152,6 +4172,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.69';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.69：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.70';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.70：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
