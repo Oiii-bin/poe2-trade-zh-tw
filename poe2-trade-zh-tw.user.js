@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.72
+// @version 4.73
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2544,6 +2544,31 @@
     "enchant.stat_2954116742|55982": "配置組織切除",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.73 詞綴自動同步（12 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_2954116742|12661": "配置禁慾主義",
+    "explicit.stat_2954116742|31356": "配置雪崩",
+    "explicit.stat_2954116742|50362": "配置春之井",
+    "explicit.stat_3762412853": "此武器的攻擊穿透#%的混沌抗性",
+    "explicit.stat_2954116742|31955": "配置福爾的守護",
+    "crafted.stat_2954116742|31356": "配置雪崩",
+    "crafted.stat_2954116742|12661": "配置禁慾主義",
+    "crafted.stat_2954116742|50362": "配置春之井",
+    "crafted.stat_2954116742|31955": "配置福爾的守護",
+    "rune.stat_1078570138": "#全部危險技能寶石等級",
+    "rune.stat_1457312571": "命定: 由你自身使用的重擊技能有#%滿溢機率造成餘震",
+    "desecrated.stat_3762412853": "此武器的攻擊穿透#%的混沌抗性",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.73 變體詞綴安全鏡像（1 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "rune.stat_1482170859": "貧魔時增加#%傷害",
+  });
+
+
+
 
 
 
@@ -4465,6 +4490,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.72';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.72：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.73';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.73：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
