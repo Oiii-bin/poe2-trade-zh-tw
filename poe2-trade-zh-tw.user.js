@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.73
+// @version 4.74
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2567,6 +2567,18 @@
     "rune.stat_1482170859": "貧魔時增加#%傷害",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.74 詞綴自動同步（6 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_3946450303": "範圍內核心天賦也會賦予 #%冰冷抗性",
+    "explicit.stat_1687542781": "範圍內核心天賦也會賦予 #%閃電抗性",
+    "fractured.forgemarked|14": "瑟薇拉的鮮血標記 (飾品)",
+    "fractured.stat_264262054|10": "藍玉之遺",
+    "crafted.stat_1687542781": "範圍內核心天賦也會賦予 #%閃電抗性",
+    "crafted.stat_3946450303": "範圍內核心天賦也會賦予 #%冰冷抗性",
+  });
+
+
 
 
 
@@ -4490,6 +4502,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.73';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.73：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.74';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.74：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
