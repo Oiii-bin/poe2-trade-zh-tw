@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.74
+// @version 4.75
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2578,6 +2578,49 @@
     "crafted.stat_3946450303": "範圍內核心天賦也會賦予 #%冰冷抗性",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.75 詞綴自動同步（27 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_2707870225": "攻擊獲得等同於#%傷害的額外物理傷害",
+    "explicit.stat_240994661": "承受擊中傷害的#%會先由離你最近的幽影生命扣除",
+    "explicit.stat_3444701933": "Hulking Form",
+    "explicit.stat_1095321948": "若你在過去10秒內對一名目標造成沉重暈眩，擊中時施加熔金",
+    "explicit.stat_2692607668": "增加#%傀儡大師的效果",
+    "explicit.stat_7517087": "由引爆器所引爆的技能會造成#%更多傷害",
+    "explicit.stat_4158776678": "狼人和冰霜碎片技能所造成傷害的#%會轉換為閃電傷害",
+    "explicit.stat_772107001": "非引導法術額外消耗你最大魔力的#%",
+    "explicit.stat_2954116742|47569": "配置黑暗之債",
+    "explicit.stat_1956823238": "你的技能會使你的技能會將感電目標視同時處於冰凍狀態\n可將目標身上的感電視為冰凍消耗",
+    "explicit.stat_2095463804": "你當下每有100魔力，非引導法術會獲得等同於#%傷害的額外火焰傷害",
+    "explicit.stat_678416802": "如果你近期獲得盛怒，你存在中的友方每秒獲得#盛怒",
+    "explicit.stat_4265906483": "擊中時有#%機率造成閃電曝曬",
+    "explicit.stat_2635869389": "你不受點燃影響",
+    "explicit.stat_2103621252": "當你擊中傳奇敵人吞噬1個靈魂，每秒不超過1次",
+    "fractured.stat_678416802": "如果你近期獲得盛怒，你存在中的友方每秒獲得#盛怒",
+    "fractured.stat_480796730": "#%至最大格擋機率",
+    "fractured.stat_2692607668": "增加#%傀儡大師的效果",
+    "crafted.stat_2954116742|47569": "配置黑暗之債",
+    "enchant.stat_2954116742|16395": "配置元素和諧",
+    "enchant.stat_2954116742|6475": "配置鮮血之瓶",
+    "rune.stat_4253454700": "#%格擋率",
+    "rune.stat_2863421619": "命定: 增加#%能量護盾充能率",
+    "rune.stat_2621116283": "每擁有2%格擋率，獲得等同於#%傷害的火焰傷害",
+    "rune.stat_3493515042": "命定: 從準備姿態下使用的劍技能有#%機率會被迴響",
+    "skill.stormhunt": "賦予技能: 等級 # 風暴狩獵",
+    "skill.kinetic_overload": "賦予技能: 等級 # 動能過載",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.75 變體詞綴安全鏡像（4 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "fractured.stat_480796730": "#%至最大格擋機率",
+    "fractured.stat_429867172": "#召喚圖騰最大數量",
+    "fractured.stat_3946450303": "範圍內核心天賦也會賦予 #%冰冷抗性",
+    "rune.stat_1156833964": "受招架減益會額外#秒持續時間",
+  });
+
+
+
 
 
 
@@ -3881,6 +3924,29 @@ const PROP = {
     "Echo of Kalandra": "卡蘭德的迴響",
   });
 
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.75 物品名自動同步（7 筆）
+    //   來源：pathofexile.tw /api/trade2/data/static，entry id 對齊，臺服權威譯名。
+    "Mark of Silas": "賽拉斯之印",
+    "Panther Idol": "花豹魔偶",
+    "Hawk Idol": "翔鷹魔偶",
+    "Stoat Idol": "白鼬魔偶",
+    "Bat Idol": "蝙蝠魔偶",
+    "Essence of the Sanguar": "桑古爾精髓 ",
+    "Bloodbound Essence": "血縛精髓",
+  });
+
+  Object.assign(DICT, {
+    // 🤖 AUTO v4.75 傳奇名自動同步（4 筆）
+    //   來源：poe2db.tw /us/Unique_item 與 /tw/Unique_item，靠 slug 配對（官方端點無傳奇資料）。
+    "Goldshaper": "塑金者",
+    "Gatecrasher": "破門者",
+    "Zalatl's Ire": "札爾特之怒",
+    "Anoint in Blood": "鮮血祝聖",
+  });
+
+
+
 
 
 
@@ -4502,6 +4568,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.74';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.74：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.75';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.75：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
