@@ -103,8 +103,8 @@ const m = startLog && startLog.match(/啟動 v([\d.]+)：物品對照 (\d+) 條 
 const HDR_VER = (code.match(/@version ([\d.]+)/) || [])[1];
 check('啟動日誌版本號 = header @version（防人工 bump 漏改日誌）', m && m[1] === HDR_VER, 'log=' + (m && m[1]) + ' header=' + HDR_VER);
 check('DICT 數量=7327 (v4.70 雲端 auto-sync 實測值；以啟動日誌實測值為準、禁手算)', m && m[2] === '7327', m ? 'DICT=' + m[2] : '未解析');
-check('TWMAP 數量=8622 (v4.70 雲端 auto-sync 實測值；以啟動日誌實測值為準、禁手算)', m && m[3] === '8622', m ? 'TWMAP=' + m[3] : '未解析');
-check('診斷標記 window.POE2ZH_VERSION 已設定（Console 打 POE2ZH_VERSION 可知腳本活著）', sandbox.POE2ZH_VERSION === '4.75', 'got=' + sandbox.POE2ZH_VERSION);
+check('TWMAP 數量=8631 (v4.70 雲端 auto-sync 實測值；以啟動日誌實測值為準、禁手算)', m && m[3] === '8631', m ? 'TWMAP=' + m[3] : '未解析');
+check('診斷標記 window.POE2ZH_VERSION 已設定（Console 打 POE2ZH_VERSION 可知腳本活著）', sandbox.POE2ZH_VERSION === '4.76', 'got=' + sandbox.POE2ZH_VERSION);
 
 // (3) 詞綴資料層攔截改寫
 (async () => {

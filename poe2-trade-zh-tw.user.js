@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.75
+// @version 4.76
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2619,6 +2619,21 @@
     "rune.stat_1156833964": "受招架減益會額外#秒持續時間",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.76 詞綴自動同步（9 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.forgemarked|19": "升階熔爐標記 (飾品)",
+    "explicit.stat_2954116742|52803": "配置健壯旅人",
+    "fractured.stat_264262054|8": "水銀之遺",
+    "fractured.stat_264262054|11": "真銀之遺",
+    "crafted.stat_2954116742|52803": "配置健壯旅人",
+    "enchant.stat_2954116742|64037": "配置無盡咒語",
+    "enchant.stat_2954116742|9609": "配置普洛斯彼羅的協議",
+    "rune.stat_3374444303": "命定: 增加#%敵人點燃持續時間",
+    "rune.stat_1261474324": "命定: #點敏捷",
+  });
+
+
 
 
 
@@ -4568,6 +4583,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.75';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.75：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.76';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.76：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
