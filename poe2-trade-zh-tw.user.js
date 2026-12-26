@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.76
+// @version 4.77
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2633,6 +2633,17 @@
     "rune.stat_1261474324": "命定: #點敏捷",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.77 詞綴自動同步（5 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_3674114622": "Cannot be applied to Hunting Grounds",
+    "explicit.stat_4095432077": "Summoning Circles are bent to the will of Romira",
+    "explicit.stat_2862642443": "Map contains The Crimson Wildwood",
+    "explicit.stat_900830418": "Contains an additional Shrine to Romira",
+    "explicit.stat_2771409108": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+  });
+
+
 
 
 
@@ -4583,6 +4594,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.76';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.76：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.77';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.77：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
