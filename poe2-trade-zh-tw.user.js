@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.77
+// @version 4.78
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2643,6 +2643,24 @@
     "explicit.stat_2771409108": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.78 詞綴自動同步（12 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_2954116742|55180": "配置無情殞落者",
+    "explicit.stat_2331158889": "Map contains The Sandstrider and many packs aquatic mutations",
+    "explicit.stat_3509044263": "不受流血影響",
+    "explicit.stat_2954116742|36776": "配置死亡彼端之幕",
+    "crafted.stat_2954116742|55180": "配置無情殞落者",
+    "crafted.stat_2954116742|36776": "配置死亡彼端之幕",
+    "rune.stat_839196018": "命定: 衝刺時每秒回復#%最大生命",
+    "rune.stat_10502714": "命定: #層最大盛怒",
+    "rune.stat_3617372509": "若你近期以格擋技能格擋了一次擊中，#%最大格擋機率",
+    "rune.stat_1524834794": "命定: 每15點力量增加#%傷害",
+    "rune.stat_1931730620": "移動時掉落鮮血地面，每秒造成等同於\n你25%最大生命的物理傷害",
+    "rune.stat_2721126863": "命定: 賦能攻擊的技能有#%機率不計該次攻擊",
+  });
+
+
 
 
 
@@ -4594,6 +4612,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.77';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.77：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.78';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.78：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
