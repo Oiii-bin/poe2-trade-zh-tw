@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.78
+// @version 4.79
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2660,6 +2660,18 @@
     "rune.stat_2721126863": "命定: 賦能攻擊的技能有#%機率不計該次攻擊",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.79 詞綴自動同步（6 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_2392272770": "Strongboxes in Map summon Bloodbound Rare monsters",
+    "explicit.stat_2954116742|35220": "配置崩壞",
+    "fractured.stat_264262054|9": "紅玉之遺",
+    "fractured.forgemarked|6": "完美熔爐標記 (護甲)",
+    "crafted.stat_2954116742|35220": "配置崩壞",
+    "rune.stat_3257673347": "命定: #%荊棘的暴擊率",
+  });
+
+
 
 
 
@@ -4612,6 +4624,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.78';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.78：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.79';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.79：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
