@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.79
+// @version 4.80
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2671,6 +2671,20 @@
     "rune.stat_3257673347": "命定: #%荊棘的暴擊率",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.80 詞綴自動同步（8 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_1027907703": "Empowered Spells are Corrupting",
+    "explicit.stat_2954116742|6544": "配置灼熱打擊",
+    "explicit.stat_2954116742|8554": "配置燃燒之性",
+    "crafted.stat_2954116742|8554": "配置燃燒之性",
+    "crafted.stat_2954116742|6544": "配置灼熱打擊",
+    "crafted.stat_1027907703": "Empowered Spells are Corrupting",
+    "rune.stat_1881314095": "如果你會獲得一顆耐力球，改為由你存在中的友方獲得該能量球",
+    "rune.stat_3037356641": "命定: 若你近期有消耗一顆耐力球，增加#%護甲值",
+  });
+
+
 
 
 
@@ -4624,6 +4638,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.79';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.79：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.80';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.80：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
