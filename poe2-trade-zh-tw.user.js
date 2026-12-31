@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.81
+// @version 4.82
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2690,6 +2690,17 @@
     "explicit.stat_1629698196": "對冰凍目標獲得等同於#%傷害的額外閃電傷害",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.82 詞綴自動同步（5 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_3731939127": "以此武器造成的暴擊為腐化",
+    "explicit.stat_3289741000": "Map contains an additional Bloodbound Rogue Exile",
+    "explicit.stat_286272493": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "crafted.stat_3731939127": "以此武器造成的暴擊為腐化",
+    "rune.stat_1554054340": "命定: #每秒生命回復",
+  });
+
+
 
 
 
@@ -4645,6 +4656,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.81';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.81：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.82';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.82：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
