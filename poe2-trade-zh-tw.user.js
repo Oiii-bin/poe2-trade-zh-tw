@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         POE2 Trade 繁體中文化（自製完整版 v3）
 // @namespace    http://tampermonkey.net/
-// @version 4.82
+// @version 4.83
 // @description  POE2 國際服市集繁體中文化 — 物品/傳奇/介面(文字替換) + 詞綴(攔截 api/trade2/data 回傳,內嵌 TW 資料) 全繁中
 // @author       Oiii-bin
 // @match        https://www.pathofexile.com/trade2*
@@ -2700,6 +2700,27 @@
     "rune.stat_1554054340": "命定: #每秒生命回復",
   });
 
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.83 詞綴自動同步（8 筆）
+    //   來源：pathofexile.tw /api/trade2/data/stats，stat id 對齊，臺服權威譯名，零臆測。
+    "explicit.stat_1987995822": "Essence Monsters in Map are Bloodbound",
+    "explicit.stat_2954116742|24387": "配置部下迅捷",
+    "explicit.stat_4103496559": "All Extra Content in Map has a chance to be infuenced by the Sanguar",
+    "explicit.stat_2954116742|21380": "配置先發制人",
+    "explicit.stat_2389318376": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "fractured.stat_264262054|13": "硫磺之遺",
+    "crafted.stat_2954116742|21380": "配置先發制人",
+    "crafted.stat_2954116742|24387": "配置部下迅捷",
+  });
+
+  Object.assign(TWMAP, {
+    // 🤖 AUTO v4.83 變體詞綴安全鏡像（1 筆）
+    //   底層 explicit/implicit 同文本模板已存在於 TWMAP，直接鏡像，零臆測。
+    "fractured.stat_3731939127": "以此武器造成的暴擊為腐化",
+  });
+
+
+
 
 
 
@@ -4656,6 +4677,6 @@ const PROP = {
   hookData();
   initPresetUI();
 
-  window.POE2ZH_VERSION = '4.82';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
-  console.log('[POE2 Trade 繁中] 啟動 v4.82：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
+  window.POE2ZH_VERSION = '4.83';   // 診斷用：Console 打 POE2ZH_VERSION 即可知腳本有無跑起來（TM 未注入則 undefined）
+  console.log('[POE2 Trade 繁中] 啟動 v4.83：物品對照 ' + KEYS.length + ' 條 / 詞綴 TW 資料 ' + Object.keys(TWMAP).length + ' 筆（已啟用資料層物品漢化）');
 })();
